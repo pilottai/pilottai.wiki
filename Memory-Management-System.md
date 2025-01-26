@@ -1,12 +1,14 @@
 # Memory Management System
 
 ## Overview
+
 The PilottAI memory management system provides robust storage and retrieval mechanisms for agent operations. It ensures type safety and reliable data persistence across the agent pipeline.
 
 ## Key Components
 
 ### EnhancedMemory
-The core memory system that handles:
+
+The core memory system handles:
 - Semantic content storage
 - Task history tracking
 - Agent interaction records
@@ -15,6 +17,7 @@ The core memory system that handles:
 ### Memory Types
 
 #### Semantic Store
+
 ```python
 await memory.store_semantic(
     text="content",
@@ -23,6 +26,7 @@ await memory.store_semantic(
 ```
 
 #### Task History
+
 ```python
 memory.store_task(
     task_id="task-123",
@@ -31,6 +35,7 @@ memory.store_task(
 ```
 
 #### Agent Interactions
+
 ```python
 memory.store_interaction(
     agent_id="agent-1",
@@ -39,43 +44,31 @@ memory.store_interaction(
 )
 ```
 
-## Best Practices
+## Task Processing Pipeline
 
-### Memory Usage
-- Store only essential information
-- Use appropriate memory types
-- Implement regular cleanup
-- Monitor memory usage
+### Overview
 
-### Error Handling
-- Implement proper error boundaries
-- Handle storage failures gracefully
-- Monitor memory operations
-- Implement retry mechanisms
-
-# Task Processing Pipeline
-
-## Overview
 The task processing pipeline manages the flow of tasks through the agent system, ensuring reliable execution and result propagation.
 
-## Components
+### Components
 
-### Task Queue
+#### Task Queue
 - Asynchronous queue management
 - Priority handling
 - Load balancing
 - Error recovery
 
-### Task Lifecycle
+#### Task Lifecycle
 1. Task Creation
 2. Queue Assignment
 3. Processing
 4. Result Collection
 5. State Updates
 
-## Implementation Guide
+### Implementation Guide
 
-### Basic Setup
+#### Basic Setup
+
 ```python
 async def setup_pipeline():
     pilott = Serve(name="TaskProcessor")
@@ -94,7 +87,8 @@ async def setup_pipeline():
     return pilott
 ```
 
-### Error Handling
+#### Error Handling
+
 ```python
 try:
     result = await pilott.execute_task(task)
@@ -103,16 +97,32 @@ except Exception as e:
     # Implement recovery mechanism
 ```
 
-## Performance Optimization
+## Best Practices
 
 ### Memory Usage
+- Store only essential information
+- Use appropriate memory types
+- Implement regular cleanup
+- Monitor memory usage
+
+### Error Handling
+- Implement proper error boundaries
+- Handle storage failures gracefully
+- Monitor memory operations
+- Implement retry mechanisms
+
+### Performance Optimization
+
+#### Memory Efficiency
 - Implement proper cleanup
 - Monitor resource usage
 - Use appropriate queue sizes
 - Implement timeout mechanisms
 
-### Scaling
+#### Scaling
 - Monitor queue lengths
 - Implement auto-scaling
 - Balance load across agents
 - Monitor system metrics
+
+_Last updated: January 2025_
